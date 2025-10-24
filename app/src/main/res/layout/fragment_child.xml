@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.scrollsync.demo.NestedCoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/coordinatorLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+        <TextView
+            android:id="@+id/tv_solid"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:background="#03A9F4"
+            android:gravity="center"
+            android:text="金刚区(第一阶段折叠)"
+            android:textColor="@color/white"
+            android:textSize="24sp"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed" />
+
+        <TextView
+            android:id="@+id/tvTab"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="#CDDC39"
+            android:gravity="center"
+            android:text="综合最新附近(固定头部,tab)"
+            android:textColor="@color/white"
+            android:textSize="16sp" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </FrameLayout>
+
+</com.scrollsync.demo.NestedCoordinatorLayout>

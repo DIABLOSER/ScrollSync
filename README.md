@@ -2,6 +2,9 @@
 
 这是一个展示复杂嵌套滚动和AppBar折叠效果的Android Demo项目，实现了类似主流App的多层级滚动交互体验。
 
+# 演示效果
+![演示效果](https://github.com/DIABLOSER/NineGridImageView/blob/main/demonstrate.gif)
+
 ## 📱 功能特性
 
 ### 1. 两阶段折叠效果

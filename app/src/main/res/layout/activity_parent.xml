@@ -25,37 +25,24 @@
             android:textSize="16sp"
             app:layout_scrollFlags="scroll|exitUntilCollapsed" />
 
-        <TextView
-            android:id="@+id/tv_android"
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabLayout"
             android:layout_width="match_parent"
             android:layout_height="70dp"
             android:background="#FD2E54"
-            android:gravity="center"
-            android:text="Android(固定头部,大tab)"
-            android:textColor="@color/white"
-            android:textSize="24sp"
-            app:layout_constraintTop_toBottomOf="@+id/tv_search" />
+            app:tabTextColor="@color/white"
+            app:tabSelectedTextColor="@color/white"
+            app:tabIndicatorColor="@color/white"
+            app:tabMode="scrollable" />
 
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <com.scwang.smart.refresh.layout.SmartRefreshLayout
-        android:id="@+id/smartRefreshLayout"
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#FF0f00">
-
-        <com.scwang.smart.refresh.header.ClassicsHeader
-            android:id="@+id/refreshHeader"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <com.scrollsync.demo.NestedScrollFrameLayout
-            android:id="@+id/frameLayout"
-            android:background="#FA7298"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

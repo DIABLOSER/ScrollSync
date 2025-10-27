@@ -14,7 +14,7 @@ import com.google.android.material.appbar.AppBarLayout
  */
 class OuterAppBarBehavior(
     context: Context,
-    private val childFragment: ChildFragment
+    private val getChildFragment: () -> ChildFragment?
 ) : AppBarLayout.Behavior(context, null) {
     
     private var isAnimating = false
@@ -46,7 +46,7 @@ class OuterAppBarBehavior(
         }
         
         // 检查内层AppBarLayout是否完全折叠
-        val isInnerCollapsed = childFragment.isAppBarFullyCollapsed()
+        val isInnerCollapsed = getChildFragment()?.isAppBarFullyCollapsed() ?: false
         
         android.util.Log.d("OuterAppBarBehavior", "onNestedPreScroll - dy: $dy, isInnerCollapsed: $isInnerCollapsed, consumed: [${consumed[0]}, ${consumed[1]}]")
         
@@ -75,7 +75,7 @@ class OuterAppBarBehavior(
         consumed: IntArray
     ) {
         // 检查内层AppBarLayout是否完全折叠
-        val isInnerCollapsed = childFragment.isAppBarFullyCollapsed()
+        val isInnerCollapsed = getChildFragment()?.isAppBarFullyCollapsed() ?: false
         
         if (dyUnconsumed < 0) {
             // 向下滑动的未消费滚动，外层AppBar优先处理
